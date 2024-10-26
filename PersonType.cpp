@@ -40,6 +40,28 @@ void PersonType::setPersonInfo(std::string newfName, std::string newLName, int n
 	SSN = newSSN;
 }
 
+std::string PersonType::printName() const
+{
+	cout << LName << ", " << fName << endl;
+
+}
+
+std::string PersonType::printSSN() const
+{
+
+	cout << SSN.substr(0,3) << "-" << SSN.substr(3,2) << "-" << SSN.substr(5,4) << endl;
+}
+
+std::string PersonType::printPersonInfo() const
+{
+	printSSN(SSN);
+	cout << " " << fName << " " << LName << endl;
+	
+}
+
+
+
+
 //Destructor 
 PersonType::~PersonType()
 {
