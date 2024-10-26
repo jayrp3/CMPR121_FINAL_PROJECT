@@ -40,6 +40,7 @@ void PersonType::setPersonInfo(std::string newfName, std::string newLName, int n
 	SSN = newSSN;
 }
 
+//Print functions
 void PersonType::printName(std::const string &fName, const string &LName) const
 {
 	cout << LName << ", " << fName << endl;
