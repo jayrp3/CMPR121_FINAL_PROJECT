@@ -1,3 +1,13 @@
+/*
+Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
+CMPR 121 - Fall 2024
+XX November 2024
+
+Final Project
+
+Collaboration: Google
+
+*/
 #include "PersonType.h"
 #include<iostream>
 #include<string>
@@ -41,26 +51,23 @@ void PersonType::setPersonInfo(std::string newfName, std::string newLName, int n
 }
 
 //Print functions
-void PersonType::printName(std::const string &fName, const string &LName) const
+void PersonType::printName() const
 {
-	cout << LName << ", " << fName << endl;
+	std::cout << LName << ", " << fName << std::endl;
 
 }
 
-void PersonType::printSSN(std::const string &SSN) const
+void PersonType::printSSN() const
 {
-
-	cout << SSN.substr(0,3) << "-" << SSN.substr(3,2) << "-" << SSN.substr(5,4) << endl;
+	std::cout << SSN / 1000000 << "-" << (SSN / 10000) % 100 << "-" << SSN % 10000;
 }
 
-void PersonType::printPersonInfo(std::const string &fName, const string &LName) const
+void PersonType::printPersonInfo() const
 {
-	printSSN(SSN);
-	cout << " " << fName << " " << LName << endl;
+	printSSN();
+	std::cout << " " << fName << " " << LName << std::endl;
 	
 }
-
-
 
 
 //Destructor 
