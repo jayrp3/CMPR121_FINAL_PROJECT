@@ -1,0 +1,48 @@
+/*
+Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
+CMPR 121 - Fall 2024
+XX November 2024
+
+Final Project
+
+Collaboration: Google
+
+*/
+#include"CandidateType.h"
+
+CandidateType::CandidateType()
+{
+	totalVotes = 0;
+	arr[0], arr[1], arr[2], arr[3] = 0;
+	
+	
+}
+void CandidateType::updateVotesByCampus(int campus, int newCampusVotes)
+{
+	arr[campus - 1] = newCampusVotes;
+	totalVotes += arr[campus - 1];
+}
+
+int CandidateType::getTotalVotes()
+{
+	return totalVotes;
+}
+int CandidateType::getVotesByCampus(int campus)
+{
+	return arr[campus - 1];
+}
+void CandidateType::printCandidateInfo		 () const
+{
+
+}
+
+void CandidateType::printCandidateTotalVotes () const
+{
+
+}
+
+void CandidateType::printCandidateCampusVotes() const
+{
+
+
+}

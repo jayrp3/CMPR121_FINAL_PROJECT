@@ -29,8 +29,6 @@ public:
 
 	//setters or mutators
 	void setPersonInfo(std::string newfName, std::string newLName, int newSSN);
-
-	//print functions
 	void printName      () const;
 	void printSSN       () const;
 	void printPersonInfo() const;
