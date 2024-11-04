@@ -38,11 +38,12 @@ void CandidateType::printCandidateInfo		 () const
 
 void CandidateType::printCandidateTotalVotes () const
 {
-	
+	PersonType::printName();
+	cout<<"	 Total Votes (all campuses): " << totalVotes<<;
 }
 
 void CandidateType::printCandidateCampusVotes() const
 {
-
+	
 
 }
