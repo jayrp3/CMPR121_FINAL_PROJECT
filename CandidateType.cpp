@@ -49,3 +49,7 @@ void CandidateType::printCandidateCampusVotes (int campus) const
 	
 
 }
+CandidateType::~CandidateType()
+{
+	
+}
