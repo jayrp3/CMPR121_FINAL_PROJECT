@@ -38,7 +38,7 @@ void CandidateType::printCandidateInfo		 () const
 
 void CandidateType::printCandidateTotalVotes () const
 {
-
+	
 }
 
 void CandidateType::printCandidateCampusVotes() const
