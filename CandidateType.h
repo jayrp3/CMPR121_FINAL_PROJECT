@@ -15,7 +15,7 @@ Collaboration: Google
 
 const int NUM_OF_CAMPUSES = 4;
 
-class CandidateType:PersonType
+class CandidateType:public PersonType
 {
 public:
 	//Default Constructor
