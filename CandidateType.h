@@ -33,6 +33,8 @@ public:
 	void printCandidateTotalVotes () const;
 	void printCandidateCampusVotes() const;
 
+	~CandidateType();
+
 private:
 
 	int totalVotes;
