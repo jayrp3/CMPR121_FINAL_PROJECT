@@ -45,7 +45,7 @@ void CandidateType::printCandidateTotalVotes () const
 void CandidateType::printCandidateCampusVotes (int campus) const
 {
 	PersonType::printName();
-	cout<<"Campus " << arr[campus] << " total votes: " << arr[campus - 1];
+	cout<<"Campus " << arr[campus + 1] << " total votes: " << arr[campus - 1];
 	
 
 }
