@@ -9,6 +9,7 @@ Collaboration: Google
 
 */
 #include"CandidateType.h"
+#include<iostream>
 
 CandidateType::CandidateType()
 {
@@ -33,22 +34,24 @@ int CandidateType::getVotesByCampus(int campus)
 }
 void CandidateType::printCandidateInfo		 () const
 {
-  cout << "\nCandidate Information:" << endl;
-    candidate.printCandidateInfo();
+  std::cout << "\nCandidate Information:" << std::endl;
+ 
+  PersonType::printSSN();
+  std::cout << " - ";
+  PersonType::printName();
+
 }
 
 void CandidateType::printCandidateTotalVotes () const
 {
 	PersonType::printName();
-	cout<<"	 Total Votes (all campuses): " << totalVotes;
+	std::cout<<"	Total Votes (all campuses): " << totalVotes;
 }
 
 void CandidateType::printCandidateCampusVotes (int campus) const
 {
 	PersonType::printName();
-	cout<<"Campus " << arr[campus + 1] << " total votes: " << arr[campus - 1];
-	
-
+	std::cout<<"	Campus " << arr[campus] << " total votes: " << arr[campus - 1];
 }
 CandidateType::~CandidateType()
 {

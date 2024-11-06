@@ -29,9 +29,9 @@ public:
 
 
 	//accessors or mutators
-	void printCandidateInfo		  () const;
-	void printCandidateTotalVotes () const;
-	void printCandidateCampusVotes() const;
+	void printCandidateInfo		  ()           const;
+	void printCandidateTotalVotes ()           const;
+	void printCandidateCampusVotes(int campus) const;
 
 	~CandidateType();
 

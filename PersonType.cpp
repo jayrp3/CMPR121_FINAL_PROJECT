@@ -53,7 +53,7 @@ void PersonType::setPersonInfo(std::string newfName, std::string newLName, int n
 //Print functions
 void PersonType::printName() const
 {
-	std::cout << LName << ", " << fName << std::endl;
+	std::cout << LName << ", " << fName;
 
 }
 
