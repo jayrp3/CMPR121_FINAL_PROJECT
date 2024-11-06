@@ -33,7 +33,8 @@ int CandidateType::getVotesByCampus(int campus)
 }
 void CandidateType::printCandidateInfo		 () const
 {
-
+  cout << "\nCandidate Information:" << endl;
+    candidate.printCandidateInfo();
 }
 
 void CandidateType::printCandidateTotalVotes () const
