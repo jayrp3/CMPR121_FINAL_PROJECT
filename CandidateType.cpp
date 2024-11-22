@@ -24,11 +24,11 @@ void CandidateType::updateVotesByCampus(int campus, int newCampusVotes)
 	totalVotes += arr[campus - 1];
 }
 
-int CandidateType::getTotalVotes()
+int CandidateType::getTotalVotes() const
 {
 	return totalVotes;
 }
-int CandidateType::getVotesByCampus(int campus)
+int CandidateType::getVotesByCampus(int campus) const
 {
 	return arr[campus - 1];
 }

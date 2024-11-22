@@ -24,8 +24,8 @@ public:
 
 	//setters or getters
 	void updateVotesByCampus(int campus, int newCampusVote);
-	int getTotalVotes	    ();
-	int getVotesByCampus    (int campus);
+	int getTotalVotes       ()           const;
+	int getVotesByCampus    (int campus) const;
 
 
 	//accessors or mutators
