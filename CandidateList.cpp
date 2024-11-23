@@ -215,7 +215,15 @@ bool CandidateList::searchCandidate(int SSN)
 
 int CandidateList::getWinner() const
 {
-
+	Node* temp = first;
+	if (first == nullptr)
+	{
+		std::cout << "	The List is empty.\n";
+	}
+	else
+	{
+		
+	}
 	return false;
 }
 
