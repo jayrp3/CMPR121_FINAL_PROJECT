@@ -153,6 +153,32 @@ void CandidateList::printCandidateCampusVotes(int SSN, int campus) const
 
 void CandidateList::printCandidateTotalVotes(int SSN) const
 {
+	int current = 0;
+	bool found = false;
+	Node* temp = first;
+	if (first == nullptr)
+	{
+		std::cout << "	The List is empty.\n";
+	}
+	else {
+		while (found == false && current != count)
+		{
+			if (temp->getCandidate().getSSN() == SSN)
+			{
+				temp->getCandidate().getTotalVotes();
+				found = true;
+		
+			}
+			temp = temp->getLink();
+			current++;
+		}
+		if (found == false && current == count)
+		{
+			std::cout << "	SSN not found.\n";
+			temp = nullptr;
+		}
+	
+	}
 	
 	
 }
