@@ -225,24 +225,18 @@ int CandidateList::getWinner() const
 	else {
 		while (winnerFound == false && current != count)
 		{
-			int highestNumberofVotes = temp->getCandidate().getTotalVotes()
+			int highestNumberofVotes = first;
 			for(int i = 0, i++)
 			{
-				if (temp->getCandidate().getTotalVotes() > highestNumberOfVotes)
+				if (temp->getCandidate().getTotalVotes() > temp->getCandidate().getTotalVotes() - 1)
 				{
 					highestNumberOfVotes = temp->getCandidate().getTotalVotes() 
+					temp->getCandidate().getSSN();
+					winnerFound = true;
 				}
+				temp = temp->getLink();
+				current++;
 			}
-			// im struggling wiht the linear search syntax
-				
-			if (temp->getCandidate().getTotalVotes() == highestNumberOfVotes )
-			{
-				temp->getCandidate().getSSN();
-				winnerFound = true;
-		
-			}
-			temp = temp->getLink();
-			current++;
 		}
 		
 	
