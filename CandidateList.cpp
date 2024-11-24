@@ -215,14 +215,28 @@ bool CandidateList::searchCandidate(int SSN)
 
 int CandidateList::getWinner() const
 {
+	int current = 0;
+	bool winnerFound = false;
 	Node* temp = first;
 	if (first == nullptr)
 	{
 		std::cout << "	The List is empty.\n";
 	}
-	else
-	{
+	else {
+		while (winnerFound == false && current != count)
+		{
+			//int highestNumberofVotes = temp->getCandidate().getTotalVotes()
+			if (temp->getCandidate().getTotalVotes() > )
+			{
+				temp->getCandidate().getSSN();
+				winnerFound = true;
 		
+			}
+			temp = temp->getLink();
+			current++;
+		}
+		
+	
 	}
 	return false;
 }
