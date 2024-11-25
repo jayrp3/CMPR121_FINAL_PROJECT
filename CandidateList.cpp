@@ -233,12 +233,12 @@ int CandidateList::getWinner() const
 				highestNumberOfVotes = candidateVotes;
 				winnerNode = temp;
 				winnerFound = true;
-				}
-				temp = temp->getLink();
-				current++;
 			}
+			temp = temp->getLink();
+			current++;
+			
 		}
-		if (winnerFound = true && winnerNode != null ptr)
+		if (winnerFound = true && winnerNode != nullptr)
 		{
 			winnerNode->getCandidate().getSSN();
 		
