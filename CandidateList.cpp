@@ -238,9 +238,11 @@ int CandidateList::getWinner() const
 				current++;
 			}
 		}
-		if (winnerFound 
+		if (winnerFound = true && winnerNode != null ptr)
+		{
+			winnerNode->getCandidate().getSSN();
 		
-	
+		}
 	}
 	return false;
 }
