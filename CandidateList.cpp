@@ -225,12 +225,12 @@ int CandidateList::getWinner() const
 	else {
 		while (winnerFound == false && current != count)
 		{
-			int highestNumberofVotes = first;
-			for(int i = 0, i++)
+			int highestNumberOfVotes = first->getLink();
+			for(int i = 0; i++; i < last->getLink)
 			{
 				if (temp->getCandidate().getTotalVotes() > temp->getCandidate().getTotalVotes() - 1)
 				{
-					highestNumberOfVotes = temp->getCandidate().getTotalVotes() 
+					highestNumberOfVotes = temp->getCandidate().getTotalVotes();
 					temp->getCandidate().getSSN();
 					winnerFound = true;
 				}
