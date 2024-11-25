@@ -218,6 +218,7 @@ int CandidateList::getWinner() const
 	int current = 0;
 	bool winnerFound = false;
 	Node* temp = first;
+	Node* winnerNode = nullptr; 
 	if (first == nullptr)
 	{
 		std::cout << "	The List is empty.\n";
