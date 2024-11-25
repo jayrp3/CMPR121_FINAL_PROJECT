@@ -224,21 +224,21 @@ int CandidateList::getWinner() const
 		std::cout << "	The List is empty.\n";
 	}
 	else {
-		while (winnerFound == false && current != count)
+		int highestNumberOfVotes = 0;
+		while (winnerFound == false && temp != nullptr)
 		{
-			int highestNumberOfVotes = first->getLink();
-			for(int i = 0; i++; i < last->getLink)
+			int candidateVotes = temp->getCandidate().getTotalVotes();
+			if (candidateVotes > highestNumberOfVotes)
 			{
-				if (temp->getCandidate().getTotalVotes() > temp->getCandidate().getTotalVotes() - 1)
-				{
-					highestNumberOfVotes = temp->getCandidate().getTotalVotes();
-					temp->getCandidate().getSSN();
-					winnerFound = true;
+				highestNumberOfVotes = candidateVotes;
+				winnerNode = temp;
+				winnerFound = true;
 				}
 				temp = temp->getLink();
 				current++;
 			}
 		}
+		if (winnerFound 
 		
 	
 	}
