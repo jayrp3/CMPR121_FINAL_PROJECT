@@ -1,73 +1,126 @@
 #include <iostream>
-#include <list>
 #include <string>
+
 using namespace std;
 
 class CandidateType {
 public:
-    // Example method to print candidate information
+    CandidateType(const string& ssn, const string& name)
+        : ssn(ssn), name(name) {}
+
     void printCandidateInfo() const {
-        // Assuming the candidate has a name and other details to print
-        cout << "Candidate Info: [Name: " << name << ", SSN: " << ssn << "]" << endl;
+        cout << "Candidate Information: " << name << " [SSN: " << ssn << "]" << endl;
     }
 
-    // Example method to get votes by campus (division)
-    int getVotesByCampus(int division) const {
-        // Assuming divisionVotes is an array or similar data structure
-        return (division >= 0 && division < divisions) ? divisionVotes[division] : -1;
+    
+    void printAllVotes() const {
+        for (int division = 1; division <= 3; ++division) { // Assuming there are 3 divisions
+            cout << "Division " << division << " votes: "
+                 << getVotesByCampus(division) << endl;
+        }
     }
 
-    CandidateType(string candidateName, int socialSecurityNumber, int numDivisions) 
-        : name(candidateName), ssn(socialSecurityNumber), divisions(numDivisions) {
-        divisionVotes = new int[divisions]{0}; // Initialize votes
+    string getSSN() const {
+        return ssn;
     }
-
-    ~CandidateType() {
-        delete[] divisionVotes;
-    }
-
-    int getSSN() const { return ssn; }
 
 private:
-    string name;
-    int ssn; // Social security number
-    int divisions;
-    int* divisionVotes; // Dynamic array for votes by division
+    int getVotesByCampus(int division) const {
+        return division * 10; // This is a placeholder until the info from proffesor are input 
+    }
+
+    string ssn;   
+    string name;  
 };
 
-// Function to print all candidates
-void printAllCandidates(const list<CandidateType>& candidates) {
-    if (candidates.empty()) {
-        cout << "=> List is empty." << endl;
-        return;
+struct Node {
+    CandidateType data;
+    Node* next;
+};
+
+class LinkedList {
+public:
+    LinkedList() : head(nullptr) {}
+
+    ~LinkedList() {
+      
+        while (head != nullptr) {
+            Node* temp = head;
+            head = head->next;
+            delete temp;
+        }
     }
 
-    for (const auto& candidate : candidates) {
-        candidate.printCandidateInfo();
-    }
-}
-
-// Function to print a candidate's votes for a specific campus (division)
-void printCandidateCampusVotes(const list<CandidateType>& candidates, int ssn, int division) {
-    if (candidates.empty()) {
-        cout << "=> List is empty." << endl;
-        return;
-    }
-
-    auto it = candidates.begin();
-    while (it != candidates.end()) {
-        if (it->getSSN() == ssn) {
-            int votes = it->getVotesByCampus(division);
-            if (votes != -1) {
-                cout << "Candidate with SSN " << ssn << " has " << votes 
-                     << " votes in division " << division << "." << endl;
-            } else {
-                cout << "Invalid division number." << endl;
+    void addCandidate(const CandidateType& candidate) {
+        Node* newNode = new Node{candidate, nullptr};
+        if (!head) {
+            head = newNode;
+        } else {
+            Node* temp = head;
+            while (temp->next != nullptr) {
+                temp = temp->next;
             }
+            temp->next = newNode;
+        }
+    }
+
+    void printAllCandidates() const {
+        if (!head) {
+            cout << "=> List is empty." << endl;
             return;
         }
-        ++it; // Move to the next candidate
+
+        Node* temp = head;
+        while (temp != nullptr) {
+            temp->data.printCandidateInfo();
+            temp = temp->next;
+        }
     }
-    
-    cout << "Candidate with SSN " << ssn << " not found." << endl;
+
+    void printCandidateAllVotes(const string& ssn) const {
+        if (!head) {
+            cout << "=> List is empty." << endl;
+            return;
+        }
+
+        Node* temp = head;
+        bool candidateFound = false;
+
+        while (temp != nullptr && !candidateFound) {
+            if (temp->data.getSSN() == ssn) {
+                temp->data.printAllVotes();
+                candidateFound = true;
+            }
+            temp = temp->next;
+        }
+
+        if (!candidateFound) {
+            cout << "Candidate not found." << endl;
+        }
+    }
+
+private:
+    Node* head;
+};
+
+int main() {
+    LinkedList candidates;
+
+    // Add proffesors candidate list (placeholder names below) 
+    candidates.addCandidate(CandidateType("123-45-6789", "Alice Johnson"));
+    candidates.addCandidate(CandidateType("987-65-4321", "Bob Smith"));
+    candidates.addCandidate(CandidateType("555-55-5555", "Carol White"));
+
+   
+    candidates.printAllCandidates();
+
+   
+    string ssn;
+    cout << "Enter social security number: ";
+    cin >> ssn;
+
+   
+    candidates.printCandidateAllVotes(ssn);
+
+    return 0;
 }
