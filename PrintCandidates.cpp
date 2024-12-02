@@ -1,3 +1,13 @@
+/*
+Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
+CMPR 121 - Fall 2024
+XX November 2024
+
+Final Project
+
+Collaboration: Google
+
+*/
 #include <iostream>
 #include <string>
 
