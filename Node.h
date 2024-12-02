@@ -1,11 +1,11 @@
 /*
 Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
 CMPR 121 - Fall 2024
-XX November 2024
+2 December 2024
 
 Final Project
 
-Collaboration: Google
+Collaboration: Google, ChatGPT, YouTube
 
 */
 #pragma once

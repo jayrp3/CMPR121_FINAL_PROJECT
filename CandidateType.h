@@ -1,11 +1,11 @@
 /*
 Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
 CMPR 121 - Fall 2024
-XX November 2024
+2 December 2024
 
 Final Project
 
-Collaboration: Google
+Collaboration: Google, ChatGPT, YouTube
 
 */
 #pragma once
@@ -20,15 +20,16 @@ class CandidateType:public PersonType
 public:
 	//Default Constructor
 	CandidateType();
-	//CandidateType();
 
-	//setters or getters
+	//setters
 	void updateVotesByCampus(int campus, int newCampusVote);
+
+	//getters
 	int getTotalVotes       ()           const;
 	int getVotesByCampus    (int campus) const;
 
 
-	//accessors or mutators
+	//print funcs
 	void printCandidateInfo		  ()           const;
 	void printCandidateTotalVotes ()           const;
 	void printCandidateCampusVotes(int campus) const;
@@ -36,10 +37,8 @@ public:
 	~CandidateType();
 
 private:
-
 	int totalVotes;
 	int arr[NUM_OF_CAMPUSES];
-
 };
 
 #endif

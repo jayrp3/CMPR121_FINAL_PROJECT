@@ -1,11 +1,11 @@
 /*
 Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
 CMPR 121 - Fall 2024
-XX November 2024
+2 December 2024
 
 Final Project
 
-Collaboration: Google
+Collaboration: Google, ChatGPT, YouTube
 
 */
 #include "CandidateList.h"
@@ -14,59 +14,104 @@ Collaboration: Google
 #include "Node.h"
 #include<iostream>
 #include<string>
+#include "InputHandler.h"
 
-
-
+void displayMenu();
+void processChoice(CandidateList& candidateList);
 int main()
 {
-	//Test Functions 
-
-	//CandidateType
-	CandidateType Candidate1;
-	CandidateType Candidate2;
-	CandidateType Candidate3;
-	Candidate1.setPersonInfo("Jason", "Pituch", 611253036);
-	Candidate2.setPersonInfo    ("Goku", "Son", 111111111);
-	Candidate3.setPersonInfo     ("Guy", "Man", 123456789);
-	
-	//Node testing
-	CandidateList L1;
-	//add
-	L1.addCandidate(Candidate1);
-	L1.addCandidate(Candidate2);
-
-
-	//search
-	L1.searchCandidate(611253036);
-	L1.searchCandidate(111111111);
-
-	//print L1
-	L1.printCandidateName(611253036);
-	std::cout << "\n";
-	L1.printCandidateName(111111111);
-	std::cout << "\n";
-	L1.printCandidateName(123456789);
-	std::cout << "\n";
-
-	//make L2
-	CandidateList L2;
-
-	//L2 = L1
-	L2 = L1;
-	//add to L2
-	L2.addCandidate(Candidate3);
-
-	//print L2 to confirm L2=L1
-	L2.printCandidateName(611253036);
-	std::cout << "\n";
-	L2.printCandidateName(111111111);
-	std::cout << "\n";
-	L2.printCandidateName(123456789);
-	std::cout << "\n"; 
-
-
+	//Create the list
+	CandidateList candidateList;
+	//fill the list with candidates data
+	readCandidateData(candidateList);
+	//Make a choice
+	displayMenu();
+	//Process the choice
+	processChoice(candidateList);
+	std::cout << std::endl;
+	system("Pause");
 	return 0;
 }
-
-
-
+void displayMenu()
+{
+	std::cout << "\n*** MAIN MENU ***\n";
+	std::cout << "\nSelect one of the following:\n\n";
+	std::cout << " 1: Print all candidates" << std::endl;
+	std::cout << " 2: Print a candidate's campus votes" << std::endl;
+	std::cout << " 3: Print a candidate's total votes" << std::endl;
+	std::cout << " 4: Print winner" << std::endl;
+	std::cout << " 5: To exit" << std::endl;
+}
+void processChoice(CandidateList& candidateList)
+{
+	int choice;
+	std::cout << "\nEnter your choice: ";
+	std::cin >> choice;
+	while (choice != 5)
+	{
+		std::string fName, lName;
+		int campus = 0,
+			ssn = 0;
+		switch (choice)
+		{
+			// Print all candidates
+		case 1:
+			std::cout << std::endl;
+			candidateList.printAllCandidates();
+			std::cout << std::endl;
+			break;
+			// Print a candidates's campus votes
+		case 2:
+			std::cout << "\nEnter candidate's social security number (no dashes):";
+			std::cin >> ssn;
+			std::cout << std::endl;
+			if (candidateList.searchCandidate(ssn))
+			{
+				candidateList.printCandidateName(ssn);
+				//cout << endl;
+				for (int i = 1; i <= NUM_OF_CAMPUSES; ++i)
+					candidateList.printCandidateCampusVotes(ssn, i);
+			}
+			std::cout << std::endl;
+			break;
+			// Print a candidate's total votes
+		case 3:
+			std::cout << "\nEnter candidate's social security number (no dashes):";
+			std::cin >> ssn;
+			std::cout << std::endl;
+			if (candidateList.searchCandidate(ssn))
+			{
+				candidateList.printCandidateName(ssn);
+				//cout << endl;
+				candidateList.printCandidateTotalVotes(ssn);
+			}
+			std::cout << std::endl << std::endl;
+			break;
+			// Print winner
+		case 4:
+			ssn = candidateList.getWinner();
+			if (ssn != 0)
+			{
+				std::cout << "\nElection winner: ";
+				candidateList.printCandidateName(ssn);
+				//cout << endl;
+				candidateList.printCandidateTotalVotes(ssn);
+			}
+			else
+			{
+				std::cout << "\n => There are no candidates.";
+			}
+			std::cout << std::endl << std::endl;
+			break;
+		default:
+			std::cout << "\n => Sorry. That is not a selection. \n";
+			std::cout << std::endl;
+		}
+		std::cout << std::endl;
+		displayMenu();
+		std::cout << "\nEnter your choice: ";
+		std::cin >> choice;
+	}
+	if (choice == 5)
+		std::cout << "\nThank you and have a great day!" << std::endl;
+}

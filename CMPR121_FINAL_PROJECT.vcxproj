@@ -135,8 +135,12 @@
   <ItemGroup>
     <ClInclude Include="CandidateList.h" />
     <ClInclude Include="CandidateType.h" />
+    <ClInclude Include="InputHandler.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="PersonType.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Candidate_data.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

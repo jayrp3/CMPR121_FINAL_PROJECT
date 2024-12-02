@@ -1,11 +1,11 @@
 /*
 Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
 CMPR 121 - Fall 2024
-XX November 2024
+2 December 2024
 
 Final Project
 
-Collaboration: Google
+Collaboration: Google, ChatGPT, YouTube
 
 */
 #include"CandidateType.h"
@@ -14,14 +14,15 @@ Collaboration: Google
 CandidateType::CandidateType()
 {
 	totalVotes = 0;
-	arr[0], arr[1], arr[2], arr[3] = 0;
-	
-	
+	arr[0]=0; 
+	arr[1]=0; 
+	arr[2]=0; 
+	arr[3]=0;
 }
 void CandidateType::updateVotesByCampus(int campus, int newCampusVotes)
 {
+	totalVotes = totalVotes - arr[campus - 1] + newCampusVotes;
 	arr[campus - 1] = newCampusVotes;
-	totalVotes += arr[campus - 1];
 }
 
 int CandidateType::getTotalVotes() const
@@ -34,12 +35,10 @@ int CandidateType::getVotesByCampus(int campus) const
 }
 void CandidateType::printCandidateInfo		 () const
 {
-  std::cout << "\nCandidate Information:" << std::endl;
- 
+  std::cout << "\n\nCandidate Information:" << std::endl;
   PersonType::printSSN();
   std::cout << " - ";
   PersonType::printName();
-
 }
 
 void CandidateType::printCandidateTotalVotes () const
@@ -51,9 +50,8 @@ void CandidateType::printCandidateTotalVotes () const
 void CandidateType::printCandidateCampusVotes (int campus) const
 {
 	PersonType::printName();
-	std::cout<<"	Campus " << arr[campus] << " total votes: " << arr[campus - 1];
+	std::cout<<"	Campus " << campus << " total votes: " << arr[campus - 1];
 }
 CandidateType::~CandidateType()
-{
-	
+{	
 }

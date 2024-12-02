@@ -1,11 +1,11 @@
 /*
 Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
 CMPR 121 - Fall 2024
-XX November 2024
+2 December 2024
 
 Final Project
 
-Collaboration: Google
+Collaboration: Google, ChatGPT, YouTube
 
 */
 #include "PersonType.h"
@@ -15,9 +15,7 @@ Collaboration: Google
 //Default Constructor
 PersonType::PersonType()
 {
-
 	SSN = 0;
-
 }
 
 //Overloaded Constructor
@@ -54,7 +52,6 @@ void PersonType::setPersonInfo(std::string newfName, std::string newLName, int n
 void PersonType::printName() const
 {
 	std::cout << LName << ", " << fName;
-
 }
 
 void PersonType::printSSN() const
@@ -65,13 +62,9 @@ void PersonType::printSSN() const
 void PersonType::printPersonInfo() const
 {
 	printSSN();
-	std::cout << " " << fName << " " << LName << std::endl;
-	
+	std::cout << " " << fName << " " << LName << std::endl;	
 }
-
-
 //Destructor 
 PersonType::~PersonType()
 {
-	//Leave Empty for now
 }

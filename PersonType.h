@@ -1,11 +1,11 @@
 /*
 Authors: Jason Pituch, Hasnain Farishta, Katya Altiere
 CMPR 121 - Fall 2024
-XX November 2024
+2 December 2024
 
 Final Project
 
-Collaboration: Google
+Collaboration: Google, ChatGPT, YouTube
 
 */
 #pragma once
@@ -29,6 +29,8 @@ public:
 
 	//setters or mutators
 	void setPersonInfo(std::string newfName, std::string newLName, int newSSN);
+
+	//print functions
 	void printName      () const;
 	void printSSN       () const;
 	void printPersonInfo() const;
@@ -40,10 +42,5 @@ private:
 	std::string fName;
 	std::string LName;
 	int SSN;
-
 };
-
-
-
-
 #endif
